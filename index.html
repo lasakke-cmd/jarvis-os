@@ -464,6 +464,64 @@ nav{width:var(--nav);flex-shrink:0;background:rgba(2,8,18,.98);border-right:1px 
 .fin-bar-track{flex:1;height:14px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;position:relative;}
 .fin-bar-fill{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1);}
 .fin-bar-amt{font-size:10px;color:var(--text-dim);width:60px;text-align:right;font-family:'Share Tech Mono',monospace;flex-shrink:0;}
+
+/* ═══ ÉCRAN LARGE ET BAS (ex. 2560×720) — la hauteur est rare, la largeur abondante ═══ */
+@media (min-aspect-ratio:12/5) and (max-height:900px){
+  :root{--nav:150px;}
+  .topbar,.vbar{height:40px;}
+  .vbar-mic-btn{width:30px;height:30px;font-size:13px;}
+  nav{padding:2px 0;}
+  .nav-group{padding:5px 14px 1px;}
+  .nav-btn{padding:6px 14px;}
+  .nav-sep{margin:3px 14px;}
+  .view-body{padding:14px 22px;}
+  .sec-header{margin-bottom:12px;}
+  #toast-wrap{bottom:50px;}
+  #bulk-bar{bottom:48px;}
+
+  /* HUB : stats | orbe | stats sur une seule ligne, raccourcis dessous */
+  .hub-outer{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"top orb bot" "qbar qbar qbar";align-items:center;column-gap:36px;row-gap:14px;padding:12px 24px;}
+  #hub-stats-top{grid-area:top;justify-content:flex-end;padding:0;}
+  #hub-stats-bot{grid-area:bot;justify-content:flex-start;padding:0;}
+  .hub-outer>.orb-wrap{grid-area:orb;}
+  .hub-quickbar{grid-area:qbar;}
+  .orb-zone.hub-mode .orb-wrap{width:min(300px,44vh);height:min(300px,44vh);}
+  .hub-stat{min-width:150px;padding:14px 20px;}
+  .hub-stat-val{font-size:26px;}
+
+  /* SECTIONS : orbe réduit, listes en plusieurs colonnes */
+  .orb-zone{flex:0 0 220px;}
+  .proj-sidebar{width:220px;}
+  .proj-toolbar{padding:8px 18px;}
+  .tasks-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:10px;align-content:start;padding:12px 18px;}
+  .tasks-body .task-card{margin-bottom:0;}
+  .tasks-body .empty,#tx-list .empty{grid-column:1/-1;}
+  .kanban-wrap{padding:10px 16px;}
+  .kanban-col{flex:1 1 0;width:auto;min-width:220px;}
+
+  .agenda-layout{grid-template-columns:320px 1fr;}
+  .ev-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:8px;align-content:start;}
+  .notes-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));}
+
+  /* FINANCES : résumé + graphique à gauche, transactions à droite */
+  #view-finances .view-body{display:grid;grid-template-columns:minmax(420px,520px) 1fr;column-gap:20px;align-content:start;}
+  #view-finances .sec-header{grid-column:1/-1;}
+  #view-finances .fin-summary{grid-column:1;gap:10px;margin-bottom:14px;}
+  #view-finances .fin-chart{grid-column:1;margin-bottom:0;}
+  #tx-list{grid-column:2;grid-row:2/span 2;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:8px;align-content:start;}
+  #tx-list .tx-item{margin-bottom:0;}
+  .fin-stat{padding:14px 8px;}
+  .fin-stat-val{font-size:17px;}
+
+  #habit-days-header,#habits-list{max-width:760px;}
+  .journal-layout{grid-template-columns:300px 1fr;}
+  .jnl-textarea{min-height:200px;}
+
+  /* PARAMÈTRES : boîtes réparties sur plusieurs colonnes */
+  #view-settings .view-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(700px,1fr));gap:0 16px;align-items:start;align-content:start;}
+  #view-settings .sec-header{grid-column:1/-1;}
+  #view-settings .settings-box{max-width:none;}
+}
 </style>
 </head>
 <body>
@@ -1272,7 +1330,7 @@ function toggleKanban(btn){
   _kanbanMode=!_kanbanMode;
   btn.classList.toggle('active',_kanbanMode);
   btn.textContent=_kanbanMode?'☰ LISTE':'⬜ KANBAN';
-  document.getElementById('tasks-body').style.display=_kanbanMode?'none':'flex';
+  document.getElementById('tasks-body').style.display=_kanbanMode?'none':'';
   document.getElementById('kanban-body').style.display=_kanbanMode?'flex':'none';
   if(_kanbanMode)renderKanban();
 }
