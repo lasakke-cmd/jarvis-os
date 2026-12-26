@@ -522,6 +522,126 @@ nav{width:var(--nav);flex-shrink:0;background:rgba(2,8,18,.98);border-right:1px 
   #view-settings .sec-header{grid-column:1/-1;}
   #view-settings .settings-box{max-width:none;}
 }
+/* Panneaux du Hub : visibles uniquement sur l'écran tactile ultra-large */
+.hub-panel{display:none;}
+
+/* ═══ TACTILE ULTRA-LARGE (Corsair Xeneon Edge, 2560×720 ou tuiles iCUE L/XL) ═══ */
+@media (min-aspect-ratio:12/5) and (max-height:760px) and (min-width:1600px){
+  :root{--nav:230px;--text-dim:#8f8f8f;}
+  body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+
+  .topbar,.vbar{height:56px;}
+  .topbar-brand-text{font-size:20px;}
+  .topbar-brand-ver{font-size:11px;}
+  .status-txt{font-size:13px;}
+  .topbar-section{font-size:18px;}
+  .topbar-date{font-size:17px;color:var(--text-mid);}
+  .clock{font-size:24px;}
+  #sync-indicator{font-size:24px!important;padding:8px 16px!important;}
+  .gsearch{padding:9px 16px;}
+  .gsearch input{font-size:16px;width:240px;}
+  .gsearch-icon{font-size:18px;}
+  .gsearch-results{width:440px;max-height:480px;}
+  .gsr-item{padding:15px 16px;}
+  .gsr-type{font-size:12px;width:76px;}
+  .gsr-title{font-size:17px;}
+
+  /* Menu : les 11 entrées se partagent toute la hauteur */
+  nav{padding:0;gap:0;}
+  .nav-group,.nav-sep,.nav-spacer{display:none;}
+  .nav-btn{flex:1 1 0;min-height:0;gap:14px;padding:0 18px;border-left-width:5px;}
+  .nav-icon{font-size:24px;width:30px;}
+  .nav-label{font-size:17px;color:var(--text-mid);}
+
+  .vbar-mic-btn{width:46px;height:46px;font-size:21px;}
+  .vbar-dot{font-size:14px;}
+  .vbar-state-txt{font-size:14px;}
+  .vbar-lbl{font-size:16px;}
+  .vbar-content{font-size:17px;max-width:900px;}
+  .vbar-action{font-size:14px;padding:6px 12px;}
+  .vbar-stop{font-size:16px;padding:10px 18px;}
+
+  /* HUB : tâches | orbe + chiffres + raccourcis | agenda | habitudes */
+  .orb-zone.hub-mode .hub-outer{height:100%;padding:16px;gap:12px 16px;grid-template-columns:minmax(0,1.25fr) 580px minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"tasks orb agenda habits" "tasks bot agenda habits" "tasks qbar agenda habits";}
+  #hub-stats-top{display:none;}
+  .hub-outer>.orb-wrap{justify-self:center;}
+  .orb-zone.hub-mode .orb-wrap{width:300px;height:300px;}
+  .orb-zone.hub-mode .orb-label-main{font-size:28px;}
+  .orb-label-sub{font-size:12px;}
+  #hub-stats-bot{gap:10px;}
+  .hub-stat{flex:1 1 0;min-width:0;padding:14px 8px;}
+  .hub-stat-lbl{font-size:13px;letter-spacing:0;white-space:nowrap;}
+  .hub-stat-val{font-size:30px;}
+  .hub-stat-sub{font-size:14px;}
+  .hub-quickbar{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:0;}
+  .quick-btn{grid-column:span 2;justify-content:center;height:52px;padding:0 8px;font-size:17px;border-radius:26px;color:var(--text);}
+  .quick-btn:nth-child(n+4){grid-column:span 3;}
+
+  .orb-zone.hub-mode .hub-panel{display:flex;flex-direction:column;min-height:0;height:100%;background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  #hub-p-tasks{grid-area:tasks;}
+  #hub-p-agenda{grid-area:agenda;}
+  #hub-p-habits{grid-area:habits;}
+  .hub-ph{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 18px;flex-shrink:0;border-bottom:1px solid var(--border);cursor:pointer;font-family:'Orbitron',sans-serif;font-size:16px;letter-spacing:2px;}
+  .hub-ph-n{font-family:'Share Tech Mono',monospace;font-size:18px;color:var(--text-mid);letter-spacing:0;}
+  .hub-pl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px;display:flex;flex-direction:column;gap:8px;}
+  .hub-pl::-webkit-scrollbar{width:6px;}
+  .hub-pl::-webkit-scrollbar-thumb{background:var(--text-dim);border-radius:3px;}
+  .hub-row{display:flex;align-items:center;min-height:68px;flex-shrink:0;background:var(--panel2);border:1px solid var(--border);border-left:5px solid var(--row,var(--text-dim));border-radius:8px;cursor:pointer;}
+  .hub-row:active,.quick-btn:active,.hub-stat:active,.nav-btn:active{background:rgba(255,255,255,.16);}
+  .hub-row-main{flex:1;min-width:0;padding:8px 14px;}
+  .hub-row-t{font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .hub-row-s{font-size:15px;color:var(--text-mid);font-family:'Share Tech Mono',monospace;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .hub-row-s.late{color:var(--red);}
+  .hub-row-s.soon{color:var(--orange);}
+  .hub-chk{width:64px;align-self:stretch;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .hub-chk::before{content:'';width:32px;height:32px;border-radius:50%;border:2px solid var(--text-mid);display:flex;align-items:center;justify-content:center;font-size:19px;box-sizing:border-box;}
+  .hub-row.done .hub-chk::before{content:'✓';border-color:var(--green);color:var(--green);background:rgba(42,255,160,.15);}
+  .hub-row.done .hub-row-t{color:var(--text-mid);}
+  .hub-row.done.task .hub-row-t{text-decoration:line-through;}
+  .hub-row-ic{font-size:26px;width:52px;text-align:center;flex-shrink:0;}
+  .hub-none{margin:auto;color:var(--text-mid);font-size:17px;text-align:center;}
+
+  /* AUTRES SECTIONS : agrandies d'un bloc, cibles tactiles élargies */
+  .section-zone{zoom:1.35;}
+  .btn-sm,.fbtn{padding:9px 14px;font-size:12px;}
+  .icon-btn,.cal-arr{width:35px;height:35px;font-size:16px;}
+  .hday{width:35px;height:35px;}
+  #habit-days-header{justify-content:flex-end;gap:6px!important;padding:0 72px 0 0!important;}
+  #habit-days-header>span{display:none;}
+  #habit-days-header>div{width:35px!important;}
+  .modal .f-range{margin:12px 0;}
+  .orb-zone:not(.hub-mode) .hub-outer{display:flex;padding:0;}
+  #habit-days-header,#habits-list{max-width:900px;}
+  .cal-day{padding:8px 2px;}
+  .task-card{padding-left:42px;}
+  .task-cb{left:12px;width:20px;height:20px;opacity:1;}
+  .task-prog-slider{height:6px;}
+  .task-prog-slider::-webkit-slider-thumb,.f-range::-webkit-slider-thumb{width:24px;height:24px;}
+
+  /* Fenêtres, menus et notifications */
+  .modal{zoom:1.3;width:760px;max-width:72vw;max-height:72vh;}
+  .mh,.mf{padding-top:10px;padding-bottom:10px;}
+  .mc{width:36px;height:36px;}
+  .modal .btn{padding:11px 20px;font-size:13px;}
+  #cmd-ov{padding-top:40px;}
+  #cmd-box{zoom:1.3;}
+  .ctx-item{padding:15px 20px;font-size:17px;}
+  .toast{font-size:17px;padding:16px 20px;max-width:520px;}
+  #toast-wrap{bottom:72px;}
+  #bulk-bar{bottom:68px;zoom:1.2;}
+}
+
+/* Tuile iCUE L (1688×696) : agenda et habitudes empilés, orbe réservé au Hub */
+@media (min-aspect-ratio:12/5) and (max-height:760px) and (min-width:1600px) and (max-width:2199px){
+  .orb-zone.hub-mode .hub-outer{grid-template-columns:minmax(0,1fr) 500px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"tasks orb side" "tasks bot side" "tasks qbar side";}
+  #hub-p-agenda,#hub-p-habits{grid-area:side;}
+  .orb-zone.hub-mode #hub-p-agenda,.orb-zone.hub-mode #hub-p-habits{height:calc(50% - 8px);}
+  #hub-p-agenda{align-self:start;}
+  #hub-p-habits{align-self:end;}
+  .orb-zone.hub-mode .orb-wrap{width:270px;height:270px;}
+  .hub-stat-lbl{font-size:12px;}
+  .orb-zone:not(.hub-mode){display:none;}
+}
 </style>
 </head>
 <body>
@@ -579,6 +699,10 @@ nav{width:var(--nav);flex-shrink:0;background:rgba(2,8,18,.98);border-right:1px 
         </div>
         <div class="hub-stat-row" id="hub-stats-bot"></div>
         <div class="hub-quickbar" id="hub-qbar"></div>
+        <!-- Panneaux affichés seulement sur l'écran tactile ultra-large -->
+        <div class="hub-panel" id="hub-p-tasks"><div class="hub-ph" onclick="go('tasks')"><span>TÂCHES</span><span class="hub-ph-n" id="hub-n-tasks"></span></div><div class="hub-pl" id="hub-l-tasks"></div></div>
+        <div class="hub-panel" id="hub-p-agenda"><div class="hub-ph" onclick="go('agenda')"><span>AGENDA</span><span class="hub-ph-n" id="hub-n-agenda"></span></div><div class="hub-pl" id="hub-l-agenda"></div></div>
+        <div class="hub-panel" id="hub-p-habits"><div class="hub-ph" onclick="go('habits')"><span>HABITUDES</span><span class="hub-ph-n" id="hub-n-habits"></span></div><div class="hub-pl" id="hub-l-habits"></div></div>
       </div>
     </div>
     <!-- SECTION ZONE -->
@@ -1152,7 +1276,7 @@ const CAT_COLORS={Alimentation:'#2affa0',Transport:'#ffb930',Logement:'#ffffff',
 const MOODS=['😊','😐','😔','🔥','😴','💪','🤔','😤'];
 
 // ══ PERSIST ══
-function save(){try{localStorage.setItem('jarvis2',JSON.stringify(S.data));}catch(e){}queueSync();}
+function save(){try{localStorage.setItem('jarvis2',JSON.stringify(S.data));}catch(e){}queueSync();refreshHubSoon();}
 function load(){try{const d=localStorage.getItem('jarvis2');if(d){S.data=JSON.parse(d);S._hadStoredData=true;}}catch(e){}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -1226,6 +1350,7 @@ function go(v){
   const nb=document.getElementById('nav-'+v);
   if(nb)nb.classList.add('active');
   S.cur=v;
+  if(v!=='hub')_hubDone.clear();
   const titles={hub:'HUB',tasks:'TÂCHES',projects:'PROJETS',agenda:'AGENDA',notes:'NOTES',finances:'FINANCES',habits:'HABITUDES',contacts:'CONTACTS',bookmarks:'BOOKMARKS',journal:'JOURNAL',settings:'PARAMÈTRES'};
   const orbZone=document.getElementById('orb-zone');
   const secZone=document.getElementById('section-zone');
@@ -1307,7 +1432,66 @@ function renderHub(){
     <div class="quick-btn" onclick="quickEvent()">⊕ Événement</div>
     <div class="quick-btn" onclick="quickTx()">⊕ Dépense</div>
     <div class="quick-btn" onclick="go('journal')">◰ Journal</div>`;
+  renderHubPanels();
 }
+
+// Panneaux du Hub (écran tactile ultra-large)
+const _hubDone=new Map(); // tâches cochées depuis le Hub : restent affichées pour pouvoir annuler
+function dayDiff(d){return Math.round((new Date(d+'T00:00:00Z')-new Date(today()+'T00:00:00Z'))/864e5);}
+function renderHubPanels(){
+  const set=(k,n,html,none)=>{
+    document.getElementById('hub-n-'+k).textContent=n;
+    document.getElementById('hub-l-'+k).innerHTML=html||`<div class="hub-none">${none}</div>`;
+  };
+  // Tâches : en retard, puis aujourd'hui, à venir, et enfin sans échéance
+  const po={high:0,medium:1,low:2},pc={high:'var(--red)',medium:'var(--orange)',low:'var(--text-dim)'};
+  const pending=S.data.tasks.filter(t=>t.status!=='done');
+  const shown=S.data.tasks.filter(t=>t.status!=='done'||_hubDone.has(t.id))
+    .sort((a,b)=>(a.dl||'9999').localeCompare(b.dl||'9999')||(po[a.prio]??1)-(po[b.prio]??1));
+  set('tasks',pending.length,shown.map(t=>{
+    const done=t.status==='done',p=S.data.projects.find(x=>x.id===t.pid);
+    let txt='',cls='';
+    if(t.dl){
+      const n=dayDiff(t.dl);
+      txt=n<0?`En retard de ${-n} j`:n===0?"Aujourd'hui":n===1?'Demain':n<=7?`Dans ${n} j`:fmtDate(t.dl);
+      if(!done)cls=n<0?'late':n<=3?'soon':'';
+    }
+    return `<div class="hub-row task${done?' done':''}" style="--row:${pc[t.prio]||pc.medium}">
+      <div class="hub-chk" onclick="hubToggleTask('${t.id}')"></div>
+      <div class="hub-row-main" style="padding-left:0" onclick="editTask('${t.id}')">
+        <div class="hub-row-t">${esc(t.title)}</div>
+        <div class="hub-row-s ${cls}">${[txt,p&&esc(p.name)].filter(Boolean).join(' · ')||'Sans échéance'}</div>
+      </div></div>`;
+  }).join(''),'Aucune tâche en cours');
+  // Agenda : aujourd'hui et à venir
+  const evs=S.data.events.filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
+  set('agenda',evs.filter(e=>e.date===today()).length+" aujourd'hui",evs.slice(0,30).map(e=>{
+    const n=dayDiff(e.date);
+    const day=n===0?"Aujourd'hui":n===1?'Demain':new Date(e.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+    return `<div class="hub-row" style="--row:${EV_COLORS[e.type]||'var(--blue)'}" onclick="editEv('${e.id}')">
+      <div class="hub-row-main"><div class="hub-row-t">${esc(e.title)}</div>
+      <div class="hub-row-s">${[day,esc(e.time),esc(e.loc)].filter(Boolean).join(' · ')}</div></div></div>`;
+  }).join(''),'Rien de prévu');
+  // Habitudes du jour : toucher la ligne pour cocher
+  const log=S.data.habitLogs[today()]||{};
+  set('habits',S.data.habits.filter(h=>log[h.id]).length+'/'+S.data.habits.length,S.data.habits.map(h=>`
+    <div class="hub-row${log[h.id]?' done':''}" style="--row:${log[h.id]?'var(--green)':'var(--text-dim)'}" onclick="toggleHabit('${h.id}',today())">
+      <div class="hub-row-ic">${esc(h.icon||'●')}</div>
+      <div class="hub-row-main" style="padding-left:4px"><div class="hub-row-t">${esc(h.name)}</div>
+      <div class="hub-row-s">${calcStreak(h.id)} j de suite</div></div>
+      <div class="hub-chk"></div></div>`).join(''),'Aucune habitude');
+}
+function hubToggleTask(id){
+  const t=S.data.tasks.find(x=>x.id===id);if(!t)return;
+  if(t.status!=='done'){_hubDone.set(id,t.status);t.status='done';}
+  else{t.status=_hubDone.get(id)||'todo';_hubDone.delete(id);}
+  t.updated=Date.now();
+  save();
+}
+// Garde le Hub à jour après chaque modification et au changement de jour (écran toujours allumé)
+let _hubTimer=null,_hubDay=today();
+function refreshHubSoon(){clearTimeout(_hubTimer);_hubTimer=setTimeout(()=>{if(S.cur==='hub')renderHub();},0);}
+setInterval(()=>{if(_hubDay!==today()){_hubDay=today();refreshHubSoon();}},60000);
 
 // ══ GLOBAL SEARCH ══
 function globalSearch(q){
@@ -1510,7 +1694,16 @@ function taskSort(v){S.taskSort=v;renderTaskList();}
 
 // PROJ CRUD
 function openModal(id){document.getElementById(id).classList.add('open');}
-function closeM(id){document.getElementById(id).classList.remove('open');}
+function closeM(id){
+  document.getElementById(id).classList.remove('open');
+  // Fermer une édition remet le formulaire à neuf : sinon la création suivante écraserait l'élément édité
+  if(id==='mTask'&&_editTaskId){_editTaskId=null;document.getElementById('mTask-t').textContent='▸ NOUVELLE TÂCHE';resetForm(id);document.getElementById('t-prog-lbl').textContent=document.getElementById('t-prog').value;}
+  if(id==='mEvent'&&_editEvId){_editEvId=null;document.getElementById('mEvent-t').textContent='▸ NOUVEL ÉVÉNEMENT';resetForm(id);}
+}
+function resetForm(id){
+  document.querySelectorAll('#'+id+' input,#'+id+' textarea').forEach(e=>e.value=e.defaultValue);
+  document.querySelectorAll('#'+id+' select').forEach(e=>e.selectedIndex=Math.max(0,[...e.options].findIndex(o=>o.defaultSelected)));
+}
 
 let _editProjId=null;
 function openEditProj(id){
@@ -1972,7 +2165,7 @@ function doDelete(){
 
 // ══ MODALS CLOSE ══
 document.querySelectorAll('.ov').forEach(ov=>ov.addEventListener('click',e=>{if(e.target===ov)closeM(ov.id);}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.open').forEach(m=>m.classList.remove('open'));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.open').forEach(m=>closeM(m.id));});
 
 // ══════════════════════════════════════
 // SETTINGS
